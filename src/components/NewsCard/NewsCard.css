@@ -59,6 +59,42 @@
   cursor: pointer;
 }
 
+.card__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__icon {
+  width: 14px;
+  height: 19px;
+  display: block;
+}
+
+.card__icon_trash {
+  width: 18px;
+  height: 18px;
+}
+
+.card__icon_hover {
+  display: none;
+}
+
+.card__action:hover .card__icon_default,
+.card__action:focus-visible .card__icon_default {
+  display: none;
+}
+
+.card__action:hover .card__icon_hover,
+.card__action:focus-visible .card__icon_hover {
+  display: block;
+}
+
+.card__action_inactive:hover .card__icon_default,
+.card__action_inactive:focus-visible .card__icon_default {
+  display: block;
+}
+
 .card__action:hover,
 .card__action:focus-visible {
   z-index: 2;

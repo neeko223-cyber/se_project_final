@@ -1,28 +1,30 @@
 import { formatArticleDate, formatKeyword } from "../../utils/format";
+import bookmarkIcon from "../../images/bookmark.svg";
+import bookmarkHoverIcon from "../../images/bookmark-hover.svg";
+import bookmarkMarkedIcon from "../../images/bookmark-marked.svg";
+import trashIcon from "../../images/trash.svg";
+import trashHoverIcon from "../../images/trash-hover.svg";
 import "./NewsCard.css";
 
-function BookmarkIcon({ filled }) {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"
-        fill={filled ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+function CardActionIcon({ isSavedPage, isSaved, isInactive }) {
+  if (isSavedPage) {
+    return (
+      <span className="card__icon-wrap">
+        <img className="card__icon card__icon_trash card__icon_default" src={trashIcon} alt="" />
+        <img className="card__icon card__icon_trash card__icon_hover" src={trashHoverIcon} alt="" />
+      </span>
+    );
+  }
 
-function TrashIcon() {
+  if (isSaved) {
+    return <img className="card__icon card__icon_marked" src={bookmarkMarkedIcon} alt="" />;
+  }
+
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M9 3h6l1 2h5v2H3V5h5l1-2zm0 6h2v9H9V9zm4 0h2v9h-2V9zM6 9h2v9H6V9z"
-      />
-    </svg>
+    <span className="card__icon-wrap">
+      <img className="card__icon card__icon_default" src={bookmarkIcon} alt="" />
+      {!isInactive && <img className="card__icon card__icon_hover" src={bookmarkHoverIcon} alt="" />}
+    </span>
   );
 }
 
@@ -62,7 +64,7 @@ function NewsCard({ article, isSaved, isSavedPage, isLoggedIn, onAction }) {
           onClick={() => onAction(article)}
         >
           <span className="card__tooltip">{label}</span>
-          {isSavedPage ? <TrashIcon /> : <BookmarkIcon filled={isSaved} />}
+          <CardActionIcon isSavedPage={isSavedPage} isSaved={isSaved} isInactive={isInactive} />
         </button>
       </div>
       <div className="card__body">

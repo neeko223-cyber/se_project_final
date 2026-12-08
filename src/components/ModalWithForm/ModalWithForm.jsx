@@ -1,13 +1,6 @@
 import { useEffect } from "react";
+import closeIcon from "../../images/close-white.svg";
 import "./ModalWithForm.css";
-
-function CloseIcon() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
 
 function ModalWithForm({
   name,
@@ -66,7 +59,7 @@ function ModalWithForm({
         aria-labelledby={`${name}-title`}
       >
         <button className="modal__close" type="button" aria-label="Close" onClick={onClose}>
-          <CloseIcon />
+          <img className="modal__close-icon" src={closeIcon} alt="" />
         </button>
         <h2 className="modal__title" id={`${name}-title`}>
           {title}

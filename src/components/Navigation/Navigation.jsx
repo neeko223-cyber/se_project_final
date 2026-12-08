@@ -1,42 +1,11 @@
 import { NavLink } from "react-router-dom";
+import menuWhite from "../../images/menu-white.svg";
+import menuBlack from "../../images/menu-black.svg";
+import closeWhite from "../../images/close-white.svg";
+import closeBlack from "../../images/close-black.svg";
+import logoutWhite from "../../images/logout-white.svg";
+import logoutBlack from "../../images/logout-black.svg";
 import "./Navigation.css";
-
-function MenuIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function LogoutIcon() {
-  return (
-    <svg className="navigation__logout-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        d="M10 7V5H5v14h5v-2"
-      />
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M10 12h9M16 8l4 4-4 4"
-      />
-    </svg>
-  );
-}
 
 function linkClassName({ isActive }) {
   return isActive ? "navigation__link navigation__link_active" : "navigation__link";
@@ -51,6 +20,11 @@ function Navigation({
   onSignIn,
   onSignOut,
 }) {
+  const isSolid = theme === "solid";
+  const menuIcon = isSolid ? menuBlack : menuWhite;
+  const closeIcon = isSolid ? closeBlack : closeWhite;
+  const logoutIcon = isSolid ? logoutBlack : logoutWhite;
+
   return (
     <nav
       className={`navigation navigation_theme_${theme}${isMenuOpen ? " navigation_open" : ""}`}
@@ -63,7 +37,7 @@ function Navigation({
         aria-label={isMenuOpen ? "Close menu" : "Open menu"}
         onClick={onToggleMenu}
       >
-        {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
+        <img className="navigation__menu-icon" src={isMenuOpen ? closeIcon : menuIcon} alt="" />
       </button>
       <div className="navigation__panel">
         <NavLink className={linkClassName} to="/" end>
@@ -77,7 +51,12 @@ function Navigation({
         {isLoggedIn ? (
           <button className="navigation__logout" type="button" onClick={onSignOut}>
             <span className="navigation__user">{userName}</span>
-            <LogoutIcon />
+            <span className="navigation__logout-icons">
+              <img className="navigation__logout-icon navigation__logout-icon_default" src={logoutIcon} alt="" />
+              {isSolid && (
+                <img className="navigation__logout-icon navigation__logout-icon_hover" src={logoutWhite} alt="" />
+              )}
+            </span>
           </button>
         ) : (
           <button className="navigation__signin" type="button" onClick={onSignIn}>

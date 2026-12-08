@@ -95,8 +95,35 @@
   white-space: nowrap;
 }
 
-.navigation__logout-icon {
+.navigation__menu-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.navigation__logout-icons {
+  display: inline-flex;
   flex: 0 0 auto;
+}
+
+.navigation__logout-icon {
+  width: 18px;
+  height: 16px;
+  display: block;
+}
+
+.navigation__logout-icon_hover {
+  display: none;
+}
+
+.navigation_theme_solid .navigation__logout:hover .navigation__logout-icon_default,
+.navigation_theme_solid .navigation__logout:focus-visible .navigation__logout-icon_default {
+  display: none;
+}
+
+.navigation_theme_solid .navigation__logout:hover .navigation__logout-icon_hover,
+.navigation_theme_solid .navigation__logout:focus-visible .navigation__logout-icon_hover {
+  display: block;
 }
 
 @media (min-width: 768px) {
