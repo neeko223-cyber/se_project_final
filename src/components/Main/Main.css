@@ -1,0 +1,16 @@
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.main__results {
+  background: #f5f6f7;
+  padding: 32px var(--page-padding) 40px;
+}
+
+@media (min-width: 768px) {
+  .main__results {
+    padding-top: 40px;
+    padding-bottom: 80px;
+  }
+}
